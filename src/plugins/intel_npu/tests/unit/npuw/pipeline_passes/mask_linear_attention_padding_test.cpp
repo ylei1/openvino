@@ -646,9 +646,6 @@ TEST_F(MaskLinearAttentionPaddingTest, ChunkedPrefillPipelineAppliesThePass) {
 // history-repositioning ScatterUpdate (".../pad_aware") per ple_conv state in the prefill sub-model.
 TEST_F(MaskLinearAttentionPaddingTest, ChunkedPrefillPipelineAppliesThePassToPleConvStates) {
     RecordingFactory recorder;
-    // Stay stateful and rename the conv variable ids to the Qwen4 PLE convention: the compilation
-    // pipeline runs StatefulToStateless itself, and converting here first would leave no beam_idx
-    // for that pass to remove.
     auto base = ov::test::npuw::build_hybrid_llm_test_model();
     for (const auto& variable : base->get_variables()) {
         auto info = variable->get_info();

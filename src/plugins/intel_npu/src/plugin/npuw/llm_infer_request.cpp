@@ -1560,13 +1560,13 @@ void ov::npuw::LLMInferRequest::infer_chunked_prefill(ov::SoPtr<ov::ITensor> inp
             // the chunk size would be computed from mismatched lengths and overflow the staging
             // tensor.
             if (ngram_embeddings) {
-                OPENVINO_ASSERT(ngram_embeddings->get_shape().size() == 4u &&
-                                    ngram_embeddings->get_shape()[1] == input_prompt_len,
-                                "ngram_embeddings must be a rank-4 tensor whose token axis matches the prompt: "
-                                "expected ",
-                                input_prompt_len,
-                                " tokens, got shape ",
-                                ngram_embeddings->get_shape());
+                OPENVINO_ASSERT(
+                    ngram_embeddings->get_shape().size() == 4u && ngram_embeddings->get_shape()[1] == input_prompt_len,
+                    "ngram_embeddings must be a rank-4 tensor whose token axis matches the prompt: "
+                    "expected ",
+                    input_prompt_len,
+                    " tokens, got shape ",
+                    ngram_embeddings->get_shape());
                 auto ngram_in_tensor =
                     m_prefill_request->get_tensor(m_prefill_in_ports.at(layer_names::ngram_embeddings));
                 ov::npuw::util::fill_tensor_bytes(ngram_in_tensor, 0u);
